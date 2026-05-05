@@ -36,7 +36,19 @@ export const taskSlice = createSlice({
       },
     ],
   },
-  reducers: [],
+  reducers: {
+    toggleStatus: (state, action) => {
+      const taskToToggle = state.tasks.find(
+        (task) => task.taskId === action.payload,
+      );
+      if (taskToToggle) {
+        taskToToggle.status =
+          taskToToggle.status === "Pending" ? "Completed" : "Pending";
+      }
+    },
+  },
 });
+
+export const { toggleStatus } = taskSlice.actions;
 
 export default taskSlice.reducer;
